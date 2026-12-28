@@ -29,7 +29,7 @@ for(const k in REELS){const F=REELS[k],N=F.length,file=new Array(N).fill(null),b
   /* draws position s with f(picture, alpha); at rest it settles on one crisp picture */
   show(s,rest,f,each){const go=Math.abs(s-(this.at??s));this.at=s;this.warm(s);let i=0;while(i<N-2&&F[i+1]<=s)i++;let w=seg(s,F[i],F[i+1]);if(rest>0)w=lerp(w,w<.5?0:1,ease(rest));let a=near(i,-1),b=near(i+1,1);if(a<0&&b<0)return false;if(a<0)a=b;if(b<0)b=a;
    const gap=b-a;if(a!==i||b!==i+1)w=b>a?seg(s,F[a],F[b]):0;if(gap>2||go>(F[i+1]-F[i])*.45)w=w<.5?0:1;const at=n=>each?f(F[n]):f;if(w>.996){at(b)(bmp.get(b),1);return true}at(a)(bmp.get(a),1);if(w>.004&&b!==a)at(b)(bmp.get(b),w);return true}}}
-const still={},img=(k,src,m)=>{const i=new Image();i.decoding='async';i.onload=()=>{(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>CAN?createImageBitmap(i).catch(()=>i):i).then(b=>{if(!m||m===mode)still[k]=b;ask()})};i.src=B+src};
+const still={},img=(k,src,m)=>{const i=new Image();i.decoding='async';i.onload=()=>{(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>CAN?createImageBitmap(i).catch(()=>i):i).then(b=>{if(!m||m===mode)still[k]=b;ask()})};let n=0;i.onerror=()=>{if(n++<4)setTimeout(()=>i.src=B+src+'?r='+n,800*n)};i.src=B+src};
 /* the pictures travel in a few parcels, the widest-spaced ones first; a dropped one is asked for again */
 const PK=/*P*/12,REAL=/*N*/{m: 20, w: 25};let mode='',queue=[],got={},line=0,begun=false;
 const SK=5,list=()=>{const N=REAL[mode],out=[];let n=0,p=0;while(p<PK||n<N){if(p<PK)out.push('p'+p++);if(p>1&&n<N)out.push(mode+n++);if(p>=PK&&n<N)out.push(mode+n++)}for(let i=0;i<SK;i++)out.splice(Math.min(out.length,3+i*3),0,'k'+i);if(W/H>.55)out.splice(3,0,'s0');out.unshift('u0');queue=out.filter(f=>!got[f])};
