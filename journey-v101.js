@@ -25,8 +25,9 @@ let vw=1,vh=1,seen=1,q=1,shown=-9,then=0,raf=0,travel=1,dirty=true,live=true;
 const at_=(f,L=DOOR,o=0)=>{const x=Math.max(0,Math.min(L.length-1,f*2-o)),i=Math.floor(x),t=x-i,a=L[i],b=L[Math.min(L.length-1,i+1)];return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),a[2]*Math.pow(b[2]/a[2],t)]};
 
 /* ── outside ── */
+let strip=null;
 function outside(S,moving){
- const f=path(OUT,S),fit=Math.min(vw/W,seen/H),full=Math.max(fit,vw/W,(vh-seen/2)/(LONG-EYE-2)),s=fit*Math.pow(full/fit,E(f,33,46)),x0=vw/2-W/2*s,y0=seen/2-EYE*s;
+ const f=path(OUT,S),fit=Math.min(vw/W,seen/H),full=Math.max(fit,vw/W,(vh-seen/2)/(LONG-EYE-2)),s=fit*Math.pow(full/fit,vw/W>fit*1.004?E(f,31.5,35.5):E(f,33,46)),x0=vw/2-W/2*s,y0=seen/2-EYE*s;
  const pre=S<0,ek=pre?path(ENV,S):29,k=pre?env.pick(ek*2,ek>5||moving)||out.pick(0,false):f<32?out.pick(f,moving):out.at(f);data.frame=pre?'env '+ek.toFixed(2):f.toFixed(2);
  const base=[x0,y0,s];if(!k)return [f,base,false];
  g.fillStyle='#efdac3';g.fillRect(0,0,vw,vh);
@@ -42,8 +43,11 @@ function outside(S,moving){
   if(z<.9999){const n=out.at(Math.min(108,Math.ceil(f*2-1e-6)/2));if(n&&n[1]>=f-1e-6){kk=n;a=at_(kk[1],L,o);z=b[2]/a[2]}}
   z=Math.max(1,z);g.save();g.translate(x0+b[0]*s,y0+b[1]*s);g.scale(z,z);g.translate(-x0-a[0]*s,-y0-a[1]*s);put(kk[0],1);g.restore()}
  if(x0>.5&&k[0]){   // wider screens: the same mount paper carries on to both sides, with no seam
-  const im=k[0],iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,th=vw*.16,soft=30*s;
-  for(const L of [0,1]){const X=L?x0+W*s-1:0,wd=x0+1;for(let y=0,n=0;y<vh;y+=th,n++){g.save();g.translate(X,y+(n&1?th:0));g.scale(1,n&1?-1:1);g.drawImage(im,iw*.06+(L?iw*.4:0),ih*.006,iw*Math.min(.5,wd/(W*s)),ih*.05,0,0,wd,th+1);g.restore()}
+  const th=vw*.16,soft=30*s;
+  // the strip of paper is taken once, from a sheet that is still all mount; later sheets show sky and wall there
+  if(!strip&&f<28){const p=k[0],pw=p.naturalWidth||p.width,ph=p.naturalHeight||p.height;strip=document.createElement('canvas');strip.width=pw;strip.height=Math.round(ph*.05);strip.getContext('2d').drawImage(p,0,ph*.006,pw,ph*.05,0,0,pw,strip.height)}
+  const im=strip,iw=im?im.width:1;g.fillStyle='#f7e0c8';g.fillRect(0,0,x0+1,vh);g.fillRect(x0+W*s-1,0,x0+1,vh);
+  for(const L of [0,1]){const X=L?x0+W*s-1:0,wd=x0+1;for(let y=0,n=0;im&&y<vh;y+=th,n++){g.save();g.translate(X,y+(n&1?th:0));g.scale(1,n&1?-1:1);g.drawImage(im,iw*.06+(L?iw*.4:0),0,iw*Math.min(.5,wd/(W*s)),im.height,0,0,wd,th+1);g.restore()}
    const a=L?x0+W*s-soft:x0+soft,b=L?x0+W*s:x0,l=g.createLinearGradient(a,0,b,0);l.addColorStop(0,'#f7e0c800');l.addColorStop(1,'#f7e0c8');g.fillStyle=l;g.fillRect(Math.min(a,b),0,soft,vh)}}
  return [f,base,true];
 }
@@ -119,7 +123,7 @@ function room(reel,f,moving,v,wipe='#f1dfcd'){const k=reel.pick(f,moving);if(!k)
  }
 
 let grain=null;{const i=new Image();i.onload=()=>{grain=g.createPattern(i,'repeat')};i.src=(window.SAN_BASE||'')+'img/grain.png'}
-const im={};for(const k of ['model','walkA','walkB','passing','turn','honor','finish','pair']){const i=new Image();im[k]=i;i.onload=()=>ask(true);i.dataset.src=(window.SAN_BASE||'')+'img/m-'+k+'.webp'}
+const im={};for(const k of ['model','walkA','walkB','passing','turn','honor','finish','pair']){const i=new Image();im[k]=i;i.onload=()=>{if(typeof createImageBitmap!=='function')return ask(true);createImageBitmap(i).then(b=>{b.naturalWidth=i.naturalWidth;b.naturalHeight=i.naturalHeight;im[k]=b;ask(true)},()=>ask(true))};i.dataset.src=(window.SAN_BASE||'')+'img/m-'+k+'.webp'}
 const T={g,im,data,ok:k=>im[k]?.naturalWidth>0};
 /* the two stop just inside the door; we walk on past them, so they grow, slip below the edge of the screen and leave the hall to the guest */
 const PASS=[5.46,5.96];
@@ -129,6 +133,7 @@ function pair(x,y,h,n,on,turn=1){const i=im.pair;if(!(i?.naturalWidth))return;co
  g.translate(0,-Math.abs(Math.sin(n))*.007*h*on);g.rotate(Math.sin(n)*.013*on);g.scale(turn,1);g.drawImage(i,-w/2-e,-h-e,w+2*e,h+2*e);g.restore()}
 function hyann(S,moving,v,door=false){T.moving=moving;
  const p=path(HALL,S),f=p<A1?47*p/A1:p<A2?47+(p-A1)/(A2-A1):48+24*cam(p);
+ if(door){g.save();g.beginPath();g.rect(-99,-1100,1140,901);g.clip();g.translate(0,-400);g.scale(1,-1);room(hall,f,moving||(f>47&&f<48),v);g.restore()}   // the ceiling carries on upwards, so nothing dark shows above the hall
  if(!room(hall,f,moving||(f>47&&f<48),v)){g.fillStyle='#e9d6bf';g.fillRect(-99,-200,1140,1900);return p}
  const l=E(p,.33,.40);if(l>0){const u=clamp((p-W0)/(STOP-W0)),s=at(lerp(Z0,Z1,u)),fy=HZ+1.15*s,[dx,dy]=shift(p,depth(fy));g.save();g.globalCompositeOperation='screen';g.globalAlpha=l;g.translate(470.5+dx,fy-22+dy);g.scale(s,.21*s);const r=g.createRadialGradient(0,0,0,0,0,1);r.addColorStop(0,'#ffe3b866');r.addColorStop(.55,'#ffdca82b');r.addColorStop(1,'#ffdca800');g.fillStyle=r;g.fillRect(-1,-1,2,2);g.restore()}
  model(T,p);return p;
@@ -187,8 +192,9 @@ const jump=stage.querySelector('.jump100');
 const signs=[...stage.querySelectorAll('.sign95')].map((e,i)=>({e,a:[[2.72,3.0,3.40,3.60],[5.62,5.96,8.32,8.55],[9.26,9.56,99,100]][i],v:-1}));
 function hang(S){for(const s of signs){const [a,b,c0,d]=s.a,k=E(S,a,b)*(1-E(S,c0,d));if(k===s.v)continue;s.v=k;s.e.style.transform='translate(-50%,'+((k-1)*114).toFixed(2)+'%)';s.e.style.visibility=k>0?'visible':'hidden'}}
 const target=()=>reduce.matches?1.42:clamp(-track.getBoundingClientRect().top/travel)*(END+OPEN)-OPEN;
-function tick(ms){raf=0;const p=target(),dt=then?ms-then:16;let v=shown;v=v<-8||reduce.matches||Math.abs(p-v)>3?p:ease(v/END,p/END,dt)*END;if(Math.abs(p-v)<.0015)v=p;
- const moving=v!==p;if(dirty||v!==shown){dirty=moving;const jump=v-shown;shown=v;draw(v,moving);tidy()}then=ms;if(moving)raf=requestAnimationFrame(tick);else then=0}
+let load=16,ease_=1,ran=0;
+function tick(ms){raf=0;const p=target(),dt=then?ms-then:16;if(then&&dt<400){load+=(dt-load)*.06;ran++}let v=shown;v=v<-8||reduce.matches||Math.abs(p-v)>3?p:ease(v/END,p/END,dt)*END;if(Math.abs(p-v)<.0015)v=p;
+ const moving=v!==p;if(dirty||v!==shown){dirty=moving;const jump=v-shown;shown=v;draw(v,moving);tidy()}then=ms;if(moving)raf=requestAnimationFrame(tick);else{then=0;if(ran>40){if(load>27&&ease_>.62){ease_*=.84;size()}ran=0;load=16}}}
 function ask(f){if(f)dirty=true;if(!raf&&live)raf=requestAnimationFrame(tick)}
 // only the scene on screen stays unpacked; the next one starts loading while we walk
 function tidy(){if(shown>.15)env.free();if(shown>IN+.2||shown<-.6)out.free();if(shown<4.4||shown>GO[1]+.2)hall.free();if(shown<GO[0]-.15)banq.free();
@@ -196,7 +202,7 @@ function tidy(){if(shown>.15)env.free();if(shown>IN+.2||shown<-.6)out.free();if(
 new IntersectionObserver(([e])=>{live=e.isIntersecting;if(live)ask(true);else{env.free();out.free();hall.free();banq.free()}},{rootMargin:'15% 0px'}).observe(stage);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live)ask(true)});
 function size(){const b=stage.querySelector('.view95').getBoundingClientRect();if(!b.width||!b.height)return;vw=b.width;vh=b.height;seen=Math.min(vh,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))*100||vh);
- q=Math.min(2.5,devicePixelRatio||1,880/vw);const w=Math.round(vw*q),h=Math.round(vh*q);travel=Math.max(1,track.offsetHeight-stage.offsetHeight);
+ q=Math.min(2.5,devicePixelRatio||1,880/vw)*ease_;data.q=q.toFixed(2);const w=Math.round(vw*q),h=Math.round(vh*q);travel=Math.max(1,track.offsetHeight-stage.offsetHeight);
  const s=Math.min(vw/W,seen/H),l=front.querySelector('a');l.style.cssText='left:'+(vw/2-125*s)+'px;top:'+(seen/2+(942-841)*s-Math.max(22,44*s))+'px;width:'+250*s+'px;height:'+Math.max(44,88*s)+'px';
  if(c.width!==w||c.height!==h){c.width=w;c.height=h;if(shown>-8)draw(shown,false)}ask(true)}
 new ResizeObserver(size).observe(stage);addEventListener('scroll',()=>ask(false),{passive:true});reduce.addEventListener('change',size);size();env.load(6);env.whenKeys(()=>{env.done=1;ask(true)});
