@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0}html{background:var(--green);-webkit-text-size-adjust:100%}
 body{font-family:Marc,Myeong,"Noto Serif KR",serif;color:#f3ead9;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.film{position:relative;height:calc(var(--L)*23.14)}
+.film{position:relative;height:calc(var(--L)*18.14)}
 .stage{position:sticky;top:0;height:var(--L);overflow:hidden;background:var(--green)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .shade{position:absolute;inset:auto 0 0;height:64%;background:linear-gradient(#071c1600,#071c16d9 34%,#071c16 52%);opacity:0;pointer-events:none}
@@ -24,6 +24,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage:after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--L) - var(--S) + 130px);background:linear-gradient(#04130e00,#04130ee0 62%);pointer-events:none}.bar{z-index:1;position:absolute;left:0;right:0;bottom:calc(var(--L) - var(--S) + 18px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:22px;min-height:48px;font-size:16px;color:#f3ead9;text-shadow:0 1px 8px #04130e}
 .note.on{bottom:calc(var(--L) - var(--S) + 104px)}.on h2{font-size:clamp(28px,7.6vw,38px)}.note.on p.t,.on .go{margin-top:10px}.on h2,.on p{text-shadow:0 1px 12px #04130ecc}
 .bar .hint{display:flex;align-items:center;gap:12px}.bar i{display:block;width:1px;height:30px;background:linear-gradient(#dcbb8800,var(--gold));transform-origin:bottom;animation:up 2.2s cubic-bezier(.4,0,.2,1) infinite}
+.act{position:relative;padding:4px 0 9px}.how{color:var(--gold)}.do.new{animation:say .5s ease-out}.thread{position:absolute;left:0;right:0;bottom:0;height:1px;background:#f3ead940}.thread b{display:block;height:2px;margin-top:-.5px;background:var(--gold);transform:scaleX(0);transform-origin:left}@keyframes say{from{opacity:0;transform:translateY(7px)}}.do{display:inline-block}@media(max-width:380px){.bar{gap:12px;font-size:15px}.bar .hint{gap:8px}}
 @keyframes up{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 .bar a{display:flex;align-items:center;min-height:44px;padding:0 4px;border-bottom:1px solid var(--gold);color:var(--gold)}
 .pc{display:none}@media(hover:hover) and (pointer:fine){.pc{display:inline}.ph{display:none}}
@@ -53,11 +54,12 @@ footer{margin-top:72px;font-size:16px;color:#cfc4ae;line-height:1.8}footer a{dis
 .note.bye{bottom:auto;color:#3b2a12;text-shadow:0 1px 0 #ffffff59;padding:0}.bye h2{font-size:1.5em;line-height:1.5}.bye .dday{font-size:1em;margin-top:.5em;color:#6b4a1c}.sky{position:absolute;z-index:1;left:0;right:0;top:calc(26px + env(safe-area-inset-top));text-align:center;font-size:14px;color:#e8cc9a;opacity:0;pointer-events:none;text-shadow:0 1px 6px #04130e}
 .note.hello{bottom:auto;top:calc(7vh + env(safe-area-inset-top))}.hello h2{font-size:clamp(25px,6.9vw,36px);line-height:1.5;margin-top:10px}.note.hello .at{margin:0}
 @media(max-height:620px),(min-aspect-ratio:81/100){.sky{left:26px;right:auto;width:auto;text-align:left;line-height:1.55;word-break:keep-all}.sky span{display:block}}
+@media(min-aspect-ratio:81/100){.over{height:66%;background:linear-gradient(#04130e00,#04130ea6 42%,#04130ef0 78%)}}@media(min-aspect-ratio:81/100) and (max-height:860px){.note.hello{top:3.6vh}.hello h2{font-size:29px;margin-top:3px;line-height:1.4}}
 @media(max-height:620px){.note.hello{top:4vh}.hello h2{font-size:22px;margin-top:4px;line-height:1.4}.note.on p.t{display:none}}
 @media(max-width:350px){.way nav,.join{grid-template-columns:1fr}.come strong{font-size:22px}}
-@media(prefers-reduced-motion:reduce){.bar i{animation:none}}
+@media(prefers-reduced-motion:reduce){.bar i,.do.new{animation:none}}
 </style></head><body><main id="top">
-<section class="film" aria-label="웨딩산 쇼케이스 초대장"><div class="stage"><canvas role="img" aria-label="콘크리트 상자가 열리고 그린 벨벳 안감에 금박으로 웨딩산 쇼케이스 2027년 2월 20일이 나타납니다. 반지가 떠오르고, 그 속으로 들어가면 하이안홀에 불이 켜지고, 넓은 홀과 사이드 버진로드를 지나 꽃 계단 앞에 드레스가 서 있습니다. 연회장에 저녁이 내리면 촛불이 켜진 식탁이 되고, 웨딩산 모형이 불 켜진 실제 건물로 이어집니다."></canvas>
+<section class="film" aria-label="웨딩산 쇼케이스 초대장"><div class="stage"><canvas role="img" aria-label="리본을 풀면 콘크리트 상자가 열리고 그린 벨벳 안감에 금박으로 웨딩산 쇼케이스 2027년 2월 20일이 나타납니다. 반지가 떠오르고, 그 속으로 들어가면 하이안홀에 불이 켜지고, 넓은 홀과 사이드 버진로드를 지나 꽃 계단 앞에 드레스가 서 있습니다. 연회장에 저녁이 내리면 촛불이 켜진 식탁이 되고, 웨딩산 모형이 불 켜진 실제 건물로 이어집니다."></canvas>
 <div class="sr"><h1>웨딩산 쇼케이스</h1><p>2027. 02. 20. 토요일, 하이안홀</p></div><div class="shade"></div><div class="over"></div><p class="cg">실제 시공 시 조감도와 차이가 있을 수 있습니다.</p>
 <article class="note hello"><p class="at">웨딩산 쇼케이스</p><h2>웨딩산이 첫 문을 엽니다<br><span data-you>당신</span>을 초대합니다</h2></article>
 <article class="note on"><h2>모의 예식과 드레스쇼</h2><p class="at">하이안홀</p><p class="t">넓은 창으로 빛이 드는 홀에서<br>예식과 드레스를 함께 만나보세요.</p></article>
@@ -67,7 +69,7 @@ footer{margin-top:72px;font-size:16px;color:#cfc4ae;line-height:1.8}footer a{dis
 <article class="note on"><h2>오시는 길</h2><p class="at">충북 청주시 상당구 낭성면 현암리 310</p><a class="go" href="https://map.naver.com/p/entry/place/2087489782" target="_blank" rel="noopener noreferrer">네이버지도 열기</a></article>
 <article class="note bye"><h2>2월 20일<br>웨딩산에서 뵙겠습니다</h2><p class="dday"></p></article>
 <p class="sky">2027년 2월 20일 저녁 8시, <span>웨딩산의 남쪽 하늘</span></p>
-<div class="bar"><div class="hint" aria-hidden="true"><i></i><span class="ph">위로 스와이프하세요</span><span class="pc">아래로 스크롤하세요</span></div><a href="#program">일정 보기</a></div>
+<div class="bar"><div class="hint" aria-hidden="true"><i></i><span class="act"><span class="how"><span class="ph">위로 밀어</span><span class="pc">스크롤해</span></span> <span class="do">리본을 풀어보세요</span><span class="thread"><b></b></span></span></div><a href="#program">일정 보기</a></div>
 </div></section>
 <section class="stone" id="program" aria-labelledby="pt"><div class="in"><p class="date"><time datetime="2027-02-20">2027. 02. 20. 토요일</time></p><h2 class="big" id="pt">쇼케이스 타임테이블</h2><p class="cap">1부·2부 각 75팀을 모십니다.</p>
 <div class="come"><div><b>1부</b><strong>12시 도착</strong><span>하이안홀, 이어서 식사</span></div><div><b>2부</b><strong>13시 도착</strong><span>식사, 이어서 하이안홀</span></div></div>
