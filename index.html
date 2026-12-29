@@ -24,6 +24,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage:after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--L) - var(--S) + 130px);background:linear-gradient(#04130e00,#04130ee0 62%);pointer-events:none}.bar{z-index:1;position:absolute;left:0;right:0;bottom:calc(var(--L) - var(--S) + 18px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:22px;min-height:48px;font-size:16px;color:#f3ead9;text-shadow:0 1px 8px #04130e}
 .note.on{bottom:calc(var(--L) - var(--S) + 104px)}.on h2{font-size:clamp(28px,7.6vw,38px)}.note.on p.t,.on .go{margin-top:10px}.on h2,.on p{text-shadow:0 1px 12px #04130ecc}
 .stage.end{touch-action:pan-y;cursor:auto}.thread{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--L) - var(--S));height:2px;background:var(--gold);opacity:.55;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.snd{position:absolute;z-index:2;right:calc(8px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:#f3ead9;opacity:.85;cursor:pointer;filter:drop-shadow(0 1px 4px #04130e)}.snd .off,.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:inline}
 .bar a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:#e9dcc3;font-size:15px;opacity:.86}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .stone{position:relative;background:var(--stone) url(img/stone.webp) center/900px;color:var(--ink);padding:92px 28px 84px}
@@ -48,7 +49,7 @@ li p{font-size:17px;line-height:1.7}li .where{margin-top:8px;font-weight:600}
 .way nav a{display:grid;place-items:center;min-height:58px;border:1px solid var(--gold);border-radius:2px;color:var(--gold);font-size:17px}
 .way nav a:first-child{background:var(--gold);color:var(--deep)}
 footer{margin-top:72px;font-size:16px;color:#cfc4ae;line-height:1.8}footer a{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;border-bottom:1px solid #dcbb8880;color:var(--gold)}
-.note.bye{bottom:auto;color:#3b2a12;text-shadow:0 1px 0 #ffffff59;padding:0}.bye h2{font-size:1.5em;line-height:1.5}.bye .dday{font-size:1em;margin-top:.5em;color:#6b4a1c}.sky{position:absolute;z-index:1;left:0;right:0;top:calc(26px + env(safe-area-inset-top));text-align:center;font-size:14px;color:#e8cc9a;opacity:0;pointer-events:none;text-shadow:0 1px 6px #04130e}
+.note.bye{bottom:auto;color:#3b2a12;text-shadow:0 1px 0 #ffffff59;padding:0}.bye h2{font-size:1.5em;line-height:1.5}.bye .dday{font-size:1em;margin-top:.5em;color:#6b4a1c}.sky{position:absolute;z-index:1;left:4px;right:52px;top:calc(23px + env(safe-area-inset-top));text-align:center;font-size:14px;color:#e8cc9a;opacity:0;pointer-events:none;text-shadow:0 1px 6px #04130e}
 .note.hello{bottom:auto;top:calc(7vh + env(safe-area-inset-top))}.hello h2{font-size:clamp(25px,6.9vw,36px);line-height:1.5;margin-top:10px}.note.hello .at{margin:0}
 @media(max-height:620px),(min-aspect-ratio:81/100){.sky{left:26px;right:auto;width:auto;text-align:left;line-height:1.55;word-break:keep-all}.sky span{display:block}}
 @media(min-aspect-ratio:81/100){.over{height:66%;background:linear-gradient(#04130e00,#04130ea6 42%,#04130ef0 78%)}}@media(min-aspect-ratio:81/100) and (max-height:860px){.note.hello{top:3.6vh}.hello h2{font-size:29px;margin-top:3px;line-height:1.4}}
@@ -62,10 +63,11 @@ footer{margin-top:72px;font-size:16px;color:#cfc4ae;line-height:1.8}footer a{dis
 <article class="note on"><h2>사이드 버진로드</h2><p class="t">홀 옆으로 난 길을 따라<br>신부가 걸어 들어옵니다.</p></article>
 <article class="note on"><h2>꽃 계단 앞에 선 드레스</h2><p class="t">예식장 안에서 드레스가<br>어떻게 보이는지 직접 확인해 보세요.</p></article>
 <article class="note on"><h2>연회장 식사</h2><p class="at">13:00–15:00 · 1·2층 연회장</p><p class="t">1부·2부 참가팀 모두 함께하는<br>식사와 파티입니다.</p></article>
+<article class="note on"><h2>당신의 자리</h2><p class="t">촛불을 켜고<br>기다리고 있겠습니다.</p></article>
 <article class="note on"><h2>오시는 길</h2><p class="at">충북 청주시 상당구 낭성면 현암리 310</p><a class="go" href="https://map.naver.com/p/entry/place/2087489782" target="_blank" rel="noopener noreferrer">네이버지도 열기</a></article>
 <article class="note bye"><h2>2월 20일<br>웨딩산에서 뵙겠습니다</h2><p class="dday"></p></article>
 <p class="sky">2027년 2월 20일 저녁 8시, <span>웨딩산의 남쪽 하늘</span></p>
-<div class="bar"><a href="#program">일정 보기</a></div><i class="thread" aria-hidden="true"></i>
+<button type="button" class="snd" aria-pressed="true" aria-label="소리 끄기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><div class="bar"><a href="#program">일정 보기</a></div><i class="thread" aria-hidden="true"></i>
 </div></section>
 <section class="stone" id="program" aria-labelledby="pt"><div class="in"><p class="date"><time datetime="2027-02-20">2027. 02. 20. 토요일</time></p><h2 class="big" id="pt">쇼케이스 타임테이블</h2><p class="cap">1부·2부 각 75팀을 모십니다.</p>
 <div class="come"><div><b>1부</b><strong>12시 도착</strong><span>하이안홀, 이어서 식사</span></div><div><b>2부</b><strong>13시 도착</strong><span>식사, 이어서 하이안홀</span></div></div>
