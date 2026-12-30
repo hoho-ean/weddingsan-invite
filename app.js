@@ -41,12 +41,14 @@ const size=()=>{const w=stage.clientWidth,h=stage.clientHeight,d=Math.min(1.8,de
 const wd=i=>i.naturalWidth||i.width,ht=i=>i.naturalHeight||i.height;
 const sides=(s,v)=>{const F=REELS.side;if(s<F[0]||s>F.at(-1))return;reel.side.show(s,rest,(e,al)=>{const E=wd(e)/2,eh=ht(e),h=H*v.z*D,w=h*AR,x=c.width/2-w/2+v.x*D,y=v.y*D-h/2,sw=h*E/eh;if(x<=0)return;g.globalAlpha=al;g.drawImage(e,0,0,E,eh,x-sw+1,y,sw,h);g.drawImage(e,E,0,E,eh,x+w-1,y,sw,h);if(x-sw>0){g.drawImage(e,0,0,2,eh,0,y,x-sw+2,h);g.drawImage(e,E*2-2,0,2,eh,x+w+sw-2,y,c.width-x-w-sw+3,h)}g.globalAlpha=1})};
 const put=(im,v,a=1)=>{const iw=wd(im),ih=ht(im),h=H*v.z*D,w=h*AR,x=c.width/2-w/2+v.x*D,y=v.y*D-h/2;g.globalAlpha=a;
- if(x>0)g.drawImage(im,0,0,2,ih,0,y,x+1,h);if(x+w<c.width)g.drawImage(im,iw-2,0,2,ih,x+w-1,y,c.width-x-w+1,h);g.drawImage(im,x,y,w,h);if(y+h<c.height)g.drawImage(im,0,ih-2,iw,2,Math.min(0,x),y+h-1,Math.max(w,c.width),c.height-y-h+1);g.globalAlpha=1};
+ if(x>0)g.drawImage(im,0,0,2,ih,0,y,x+1,h);if(x+w<c.width)g.drawImage(im,iw-2,0,2,ih,x+w-1,y,c.width-x-w+1,h);g.drawImage(im,x,y,w,h);if(y>0)g.drawImage(im,0,0,iw,2,Math.min(0,x),0,Math.max(w,c.width),y+1);if(y+h<c.height)g.drawImage(im,0,ih-2,iw,2,Math.min(0,x),y+h-1,Math.max(w,c.width),c.height-y-h+1);g.globalAlpha=1};
 const X=(v,x)=>(W/2+v.x+x*H/WORLD*v.z)*D,Y=(v,y)=>(v.y-y*H/WORLD*v.z)*D;
 /* where each close-up sits on the tray: centre and half size */
 const AREA=/*A*/{ring:[0,.835,.70,.50],link:[0,.835,.70,.50],dress:[-.3275,.005,.40,.53],empty:[-.3275,.005,.40,.53],table:[.3275,.005,.325,.455],model:[0,-.83,.65,.37]};
 const patch=(k,v)=>(im,a)=>{const[x,y,w,h]=AREA[k];g.globalAlpha=a;const l=X(v,x-w),t=Y(v,y+h);g.drawImage(im,l,t,X(v,x+w)-l,Y(v,y-h)-t);g.globalAlpha=1};
 const whole=()=>{const z=Math.min(1,W/(H*.485));return{z,x:0,y:H*.463}};
+/* on a screen taller than the film the lid must leave by the real top edge: the view moves up until the two meet */
+const risen=k=>{const v=whole();return{...v,y:v.y-Math.max(0,v.y-H*v.z/2)*k}};
 const shot=i=>{const[x,y,w,h]=WELL[i],p=H/WORLD,small=H<620,z=Math.min(W*.92/(w*p),H*(small?.45:.52)/(h*p),3.2),v={z,x:-x*p*z,y:H*(small?.30:.345)+y*p*z};v.y=Math.min(v.y,H*z/2);return v};
 /* a move between two views keeps one point still while it grows or shrinks, like walking towards it */
 const mix=(a,b,t)=>{const p=H/WORLD,z=Math.exp(lerp(Math.log(a.z),Math.log(b.z),t)),k=Math.abs(1/b.z-1/a.z)>.02?(1/z-1/a.z)/(1/b.z-1/a.z):t,u=Math.abs(Math.log(b.z/a.z))<.35?t:k;const cx=lerp(-a.x/(p*a.z),-b.x/(p*b.z),u),cy=lerp((a.y-H/2)/(p*a.z),(b.y-H/2)/(p*b.z),u);return{z,x:-cx*p*z,y:H/2+cy*p*z}};
@@ -57,13 +59,13 @@ const throughRing=()=>{const p=H/WORLD,r=Math.hypot(W,H)/2*1.12,z=r/(HOLE[2]*p);
 /* going through is a move towards one point, so that point must travel in a straight line while everything grows */
 const dive=t=>{const a=shot(0),b=throughRing(),p=H/WORLD,z=Math.exp(lerp(Math.log(a.z),Math.log(b.z),t)),ax=a.x+HOLE[0]*p*a.z,ay=a.y-HOLE[1]*p*a.z,k=ease(t*1.25);return{z,x:lerp(ax,0,k)-HOLE[0]*p*z,y:lerp(ay,H/2,k)+HOLE[1]*p*z}};
 function view(q){
- if(q<T.go0[0]||q>=T.back[1])return whole();
- if(q<T.go0[1])return mix(whole(),shot(0),ease(seg(q,...T.go0)));
+ if(q<T.go0[0])return risen(ease(seg(q,T.rise[0]-.16,T.rise[0]+.20)));if(q>=T.back[1])return risen(1-ease(seg(q,T.close[1]-.25,T.close[1]+.15)));
+ if(q<T.go0[1])return mix(risen(1),shot(0),ease(seg(q,...T.go0)));
  if(q<T.dive[0])return shot(0);if(q<T.dive[1])return dive(ease(seg(q,...T.dive)));if(q<T.gown[0])return dive(1);
  if(q<T.out[0])return inside(2);if(q<T.out[1])return mix(inside(2),shot(2),ease(seg(q,...T.out)));if(q<T.go3[0])return shot(2);
  if(q<T.go3[1])return mix(shot(2),shot(3),ease(seg(q,...T.go3)));if(q<T.in3[0])return shot(3);
  if(q<T.in3[1])return mix(shot(3),inside(3),ease(seg(q,...T.in3)));if(q<T.back[0])return inside(3);
- return mix(inside(3),whole(),ease(seg(q,...T.back)))}
+ return mix(inside(3),risen(1),ease(seg(q,...T.back)))}
 /* ---- the real Wedding San. One long walk: each shot covers one wide picture, 3840 x 1604, and the next one takes over
    behind something that passes close to us, so two places are never seen through each other */
 const PATH={hA:[1866,1760],hB:[2560,680],st:[2050,1870],bq:[1250,2150]},SW=3840,SH=1604,FOOT=[[1889.2013, 1078.6395, 0.9939], [1887.9551, 1092.0127, 0.994], [1886.4889, 1105.6832, 0.9952], [1885.0555, 1118.932, 0.9959], [1883.2939, 1132.3485, 0.9959], [1882.0791, 1143.3908, 0.9962], [1880.3018, 1156.3773, 0.9962], [1878.783, 1169.1793, 0.9974], [1877.1023, 1181.7304, 0.9971], [1875.9293, 1192.3271, 0.9977], [1874.2198, 1204.4879, 0.9976], [1872.7908, 1216.5306, 0.9985], [1871.4198, 1228.2991, 0.9992], [1870.0, 1240.0, 1.0]],GOWN={x:1870.0,y:1240.0,k:0.45355,fx:400.0,fy:1063.0,w:800,h:1120};
@@ -94,7 +96,7 @@ function clip(k,q,L,Tp,bw,bh,al){const w=WALK.find(x=>x[0]===k),u=seg(q,w[1],w[2
  g.globalAlpha=1}
 /* the night picture starts exactly on top of the little model, wall on wall, and grows from there */
 const ORION={"Alnilam":[1949.6,351.5],"Alnitak":[1929.4,365.0],"Bellatrix":[1999.3,214.2],"Betelgeuse":[1861.5,195.7],"Mintaka":[1968.4,335.2],"Rigel":[2045.5,476.3],"Saiph":[1900.8,502.9]},LINES=[['Betelgeuse','Bellatrix','Mintaka','Alnilam','Alnitak','Betelgeuse'],['Alnitak','Saiph','Rigel','Mintaka']];
-const TWIN={x:-.043,top:-.591,w:1.243};
+const TWIN={x:-.0526,top:-.4725,w:1.510};
 function night(q,v,L,Tp,bw,bh,al){const im=still.night;if(!im)return;const inn=q<T.back[0]?ease(seg(q,...T.in3)):1-ease(seg(q,T.back[0],T.back[1]-.24)),u=seg(q,T.in3[0]+.38,T.real3[1]);
  const p=H/WORLD*v.z*D,s0=TWIN.w*p/SW,x0=X(v,TWIN.x),y0=Y(v,TWIN.top),s1=Math.max(bh/SH,bw/SW)*(1.01+.05*u),half=bw/s1/2,cam=Math.min(SW-half,Math.max(half,lerp(1760,3140,ease(seg(u,.55,1))))),k=q<T.back[0]?inn:inn;
  const sc=Math.exp(lerp(Math.log(s0),Math.log(s1),k)),fx=lerp(1430,cam,ease(k)),ax=lerp(x0+(1430-SW/2)*s0,L+bw/2,k),ay=lerp(y0+1300*s0,Tp+bh/2+(1300-SH/2)*s1-(mode==='w'?.17*bh:H<620?.15*bh:0)*(q<T.back[0]?ease(seg(q,T.real3[1]-.62,T.real3[1]-.15))*.8+.2:1),k),x=ax-fx*sc,y=ay-1300*sc;
