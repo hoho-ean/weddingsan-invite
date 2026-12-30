@@ -25,10 +25,10 @@ let vw=1,vh=1,seen=1,q=1,shown=-9,then=0,raf=0,travel=1,dirty=true,live=true;
 const at_=(f,L=DOOR,o=0)=>{const x=Math.max(0,Math.min(L.length-1,f*2-o)),i=Math.floor(x),t=x-i,a=L[i],b=L[Math.min(L.length-1,i+1)];return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),a[2]*Math.pow(b[2]/a[2],t)]};
 
 /* ── outside ── */
-let strip=null;
+let strip=null;{const i=new Image();i.onload=()=>{strip=i;ask(true)};i.src=(window.SAN_BASE||'')+'img/mount.webp'}
 function outside(S,moving){
- const f=path(OUT,S),fit=Math.min(vw/W,seen/H),full=Math.max(fit,vw/W,(vh-seen/2)/(LONG-EYE-2)),s=fit*Math.pow(full/fit,vw/W>fit*1.004?E(f,31.5,35.5):E(f,33,46)),x0=vw/2-W/2*s,y0=seen/2-EYE*s;
- const pre=S<0,ek=pre?path(ENV,S):29,k=pre?env.pick(ek*2,ek>5||moving)||out.pick(0,false):f<32?out.pick(f,moving):out.at(f);data.frame=pre?'env '+ek.toFixed(2):f.toFixed(2);
+ const f=path(OUT,S),pre=S<0,ek=pre?path(ENV,S):29,k=pre?env.pick(ek*2,ek>5||moving)||out.pick(0,false):f<32?out.pick(f,moving):out.at(f);
+ const fs=!pre&&k&&Math.abs(k[1]-f)>1.01?k[1]:f,fit=Math.min(vw/W,seen/H),full=Math.max(fit,vw/W,(vh-seen/2)/(LONG-EYE-2)),s=fit*Math.pow(full/fit,vw/W>fit*1.004?E(fs,31.5,35.5):E(fs,33,46)),x0=vw/2-W/2*s,y0=seen/2-EYE*s;data.frame=pre?'env '+ek.toFixed(2):f.toFixed(2);
  const base=[x0,y0,s];if(!k)return [f,base,false];
  g.fillStyle='#efdac3';g.fillRect(0,0,vw,vh);
  const put=(im,a)=>{const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,w=W*s,h=LONG*s;g.globalAlpha=a;g.drawImage(im,x0,y0,w,h);
@@ -44,10 +44,8 @@ function outside(S,moving){
   z=Math.max(1,z);g.save();g.translate(x0+b[0]*s,y0+b[1]*s);g.scale(z,z);g.translate(-x0-a[0]*s,-y0-a[1]*s);put(kk[0],1);g.restore()}
  if(x0>.5&&k[0]){   // wider screens: the same mount paper carries on to both sides, with no seam
   const th=vw*.16,soft=30*s;
-  // the strip of paper is taken once, from a sheet that is still all mount; later sheets show sky and wall there
-  if(!strip&&f<28){const p=k[0],pw=p.naturalWidth||p.width,ph=p.naturalHeight||p.height;strip=document.createElement('canvas');strip.width=pw;strip.height=Math.round(ph*.05);strip.getContext('2d').drawImage(p,0,ph*.006,pw,ph*.05,0,0,pw,strip.height)}
-  const im=strip,iw=im?im.width:1;g.fillStyle='#f7e0c8';g.fillRect(0,0,x0+1,vh);g.fillRect(x0+W*s-1,0,x0+1,vh);
-  for(const L of [0,1]){const X=L?x0+W*s-1:0,wd=x0+1;for(let y=0,n=0;im&&y<vh;y+=th,n++){g.save();g.translate(X,y+(n&1?th:0));g.scale(1,n&1?-1:1);g.drawImage(im,iw*.06+(L?iw*.4:0),0,iw*Math.min(.5,wd/(W*s)),im.height,0,0,wd,th+1);g.restore()}
+  const im=strip,iw=im?im.naturalWidth:1;g.fillStyle='#f7e0c8';g.fillRect(0,0,x0+1,vh);g.fillRect(x0+W*s-1,0,x0+1,vh);
+  for(const L of [0,1]){const X=L?x0+W*s-1:0,wd=x0+1;for(let y=0,n=0;im&&y<vh;y+=th,n++){g.save();g.translate(X,y+(n&1?th:0));g.scale(1,n&1?-1:1);g.drawImage(im,iw*.06+(L?iw*.4:0),0,iw*Math.min(.5,wd/(W*s)),im.naturalHeight,0,0,wd,th+1);g.restore()}
    const a=L?x0+W*s-soft:x0+soft,b=L?x0+W*s:x0,l=g.createLinearGradient(a,0,b,0);l.addColorStop(0,'#f7e0c800');l.addColorStop(1,'#f7e0c8');g.fillStyle=l;g.fillRect(Math.min(a,b),0,soft,vh)}}
  return [f,base,true];
 }
