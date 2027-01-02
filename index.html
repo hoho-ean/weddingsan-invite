@@ -44,8 +44,8 @@ li .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:ba
 h3{font-weight:600;font-size:23px}h3 span{font-weight:400;font-size:17px}.clock{font-size:23px;font-weight:600;white-space:nowrap}
 li p{font-size:17px;line-height:1.7}li .where{margin-top:8px;font-weight:600}
 .join{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
-.join button{font:600 17px Marc,Myeong,serif;min-height:60px;border:0;border-radius:3px;color:#33352c;background:linear-gradient(#fff6e440,#fff6e41f),url(img/plate.webp) 30% 60%/520px auto;box-shadow:inset 0 1px 0 #fffaf0c7,inset 1px 0 0 #fffaf07a,inset 0 -2px 3px #00000047,0 3px 5px #0000006b,0 8px 16px #0000003d;text-shadow:0 1px 0 #ffffff80}
-.soon{text-align:center;margin-top:20px;font-size:16px}
+.join a{display:flex;align-items:center;justify-content:center;text-decoration:none;font:600 17px Marc,Myeong,serif;min-height:60px;border:0;border-radius:3px;color:#33352c;background:linear-gradient(#fff6e440,#fff6e41f),url(img/plate.webp) 30% 60%/520px auto;box-shadow:inset 0 1px 0 #fffaf0c7,inset 1px 0 0 #fffaf07a,inset 0 -2px 3px #00000047,0 3px 5px #0000006b,0 8px 16px #0000003d;text-shadow:0 1px 0 #ffffff80}
+.join a:active{transform:translateY(1px)}.soon{text-align:center;margin-top:20px;font-size:17px;font-weight:600}
 .way{background:var(--green);padding:88px 28px calc(60px + env(safe-area-inset-bottom));text-align:center;position:relative}
 .way address{font-style:normal;font-size:18px;line-height:1.75;margin-top:16px;color:#e9e0cf}
 .way nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
@@ -69,14 +69,14 @@ footer{margin-top:72px;font-size:16px;color:#cfc4ae;line-height:1.8}footer a{dis
 <article class="note on"><h2>자리를 준비했습니다</h2><p class="t">맛있는 식사와 함께<br>편안한 시간 보내세요.</p></article>
 <article class="note on"><h2>오시는 길</h2><p class="at">충북 청주시 상당구 낭성면 현암리 310</p><a class="go" href="https://map.naver.com/p/entry/place/2087489782" target="_blank" rel="noopener noreferrer">네이버지도 열기</a></article>
 <article class="note bye"><h2>2월 20일<br>웨딩산에서 뵙겠습니다</h2><p class="dday"></p></article>
-<p class="sky">2027년 2월 20일 저녁 8시, <span>웨딩산의 남쪽 하늘</span></p>
+<p class="sky">그날 밤, <span>웨딩산의 남쪽 하늘</span></p>
 <button type="button" class="snd" aria-pressed="true" aria-label="소리 끄기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><div class="bar"><a href="#program">일정 보기</a></div><i class="thread" aria-hidden="true"></i>
 </div></section>
-<section class="stone" id="program" aria-labelledby="pt"><div class="in"><p class="date"><time datetime="2027-02-20">2027. 02. 20. 토요일</time></p><h2 class="big" id="pt">쇼케이스 타임테이블</h2><p class="cap">1부·2부 각 75팀을 모십니다.</p>
+<section class="stone" id="program" aria-labelledby="pt"><div class="in"><p class="date"><time datetime="2027-02-20">2027. 02. 20. 토요일</time></p><h2 class="big" id="pt">쇼케이스 타임테이블</h2><p class="cap">1부·2부 각 80팀을 모십니다.</p>
 <div class="come"><div><b>1부</b><strong>12시 도착</strong><span>하이안홀, 이어서 식사</span></div><div><b>2부</b><strong>13시 도착</strong><span>식사, 이어서 하이안홀</span></div></div>
 <ol><li><div class="row"><h3>1부 <span>A타임</span></h3><p class="clock">12:00–13:00</p></div><p class="where">하이안홀</p><p>모의예식 · 드레스쇼 · 이벤트 경품 추첨</p></li>
 <li><div class="row"><h3>공통 식사</h3><p class="clock">13:00–15:00</p></div><p class="where">1·2층 연회장</p><p>식사 · 호텔식 연회장 파티</p><p>1부·2부 참가팀 모두 함께합니다.</p></li>
 <li><div class="row"><h3>2부 <span>B타임</span></h3><p class="clock">15:00–16:00</p></div><p class="where">하이안홀</p><p>모의예식 · 드레스쇼 · 이벤트 경품 추첨</p></li></ol>
-<div class="join"><button type="button" disabled>1부 참가 신청</button><button type="button" disabled>2부 참가 신청</button></div><p class="soon">참가 신청은 곧 열립니다.</p></div></section>
+<div class="join"><a href="https://naver.me/5qLzuIPV" target="_blank" rel="noopener noreferrer">1부 참가 신청</a><a href="https://naver.me/FiPmU9fr" target="_blank" rel="noopener noreferrer">2부 참가 신청</a></div><p class="soon">중복신청은 불가합니다.</p></div></section>
 <section class="way" id="location" aria-labelledby="lt"><div class="in"><h2 class="big" id="lt">오시는 길</h2><address>충북 청주시 상당구<br>낭성면 현암리 310 웨딩산</address><nav aria-label="지도와 연락처"><a href="https://map.naver.com/p/entry/place/2087489782" target="_blank" rel="noopener noreferrer">네이버지도</a><a href="tel:043-252-0101">043-252-0101</a></nav><footer>웨딩산 쇼케이스<br><a href="#top">처음부터 다시 보기</a></footer></div></section>
 </main><script>(function f(n){var e=document.createElement("script");e.src=(window.SAN_BASE||"")+"app.js"+(n?"?r="+n:"");e.onerror=function(){if(n<6)setTimeout(function(){f(n+1)},900*(n+1))};document.body.append(e)})(0)</script></body></html>
