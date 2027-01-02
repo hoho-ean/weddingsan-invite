@@ -29,15 +29,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .glim{position:absolute;left:50%;top:46%;width:min(46vw,210px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,#dcbb8800,#ffe6b4,#dcbb8800);box-shadow:0 0 18px 2px #e8b96a55;pointer-events:none;animation:glim 1.5s ease-in-out infinite;transition:opacity .7s}@keyframes glim{0%,100%{opacity:.25;width:70px}50%{opacity:1;width:min(46vw,210px)}}.stage.on .glim{animation:none;opacity:0}
 .bar a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:#e9dcc3;font-size:15px;opacity:.86}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.stone{position:relative;background:#aaa59b url(img/wall.webp) calc(50% + 230px) 0/920px 1200px;color:#25271f;padding:104px 28px 96px;overflow:hidden}
-.stone:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#050f0bd9,#050f0b66 26px,#050f0b00 110px),linear-gradient(118deg,#fff3dc38,#fff3dc00 46%,#0b120e3d);z-index:0}
+.stone{position:relative;background:#d6cfc3 url(img/wall.webp) calc(50% + 265px) 0/1060px 1383px;color:#25271f;padding:82px 28px 96px;box-shadow:0 -1px 0 #fffaf0,0 -14px 34px #04130e99;overflow:hidden}
+.stone:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fffaf0b3,#fffaf000 14px),linear-gradient(118deg,#fff6e04d,#fff6e000 52%,#3a30201f);z-index:0}
 .in{max-width:460px;margin:0 auto;position:relative}
 h2.big{font-weight:400;font-size:clamp(32px,8.6vw,40px);line-height:1.3}
 .stone h2,.stone h3,.stone p,.stone b,.stone strong,.stone span{text-shadow:0 1px 0 #ffffff6b,0 -1px 1px #0000002e}
-.stone .date,.stone .clock,.stone .come strong{color:#7a5020;background:linear-gradient(172deg,#5f3c12,#9a6a2c 38%,#6d4716 62%,#8b5e25);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #ffffff80) drop-shadow(0 -.6px .3px #0000004d)}
+.stone .date,.stone .clock,.stone .come strong{color:#7a5020;background:linear-gradient(172deg,#5f3c12,#8f5f22 38%,#694312 62%,#80531c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #ffffff80) drop-shadow(0 -.6px .3px #0000004d)}
 .date{font-size:21px;letter-spacing:.04em;margin-bottom:10px;font-weight:600}
 .cap{font-size:17px;line-height:1.7;margin-top:12px}
-.come,li{border-radius:3px;background:linear-gradient(160deg,#2e2a2233,#2e2a2200 45%,#fff6e426),url(img/plate.webp) center/max(100%,444px) auto;box-shadow:inset 0 3px 5px #0000006b,inset 3px 0 5px #00000045,inset 0 -1px 0 #fffaf09e,inset -1px 0 0 #fffaf070,0 1px 0 #fffaf08c,1px 0 0 #fffaf052}
+.come,li{border-radius:3px;background:linear-gradient(160deg,#4a402e1f,#4a402e00 38%,#fff8ea59),url(img/plate.webp) center/max(100%,444px) auto;box-shadow:inset 0 3px 5px #3a2f1f66,inset 3px 0 5px #3a2f1f3d,inset 0 -1px 0 #fffaf0,inset -1px 0 0 #fffaf070,0 1px 0 #fffaf08c,1px 0 0 #fffaf052}
 .come{display:grid;grid-template-columns:1fr 1fr;margin-top:38px}
 .come div{padding:20px 14px 20px 18px}.come div+div{padding-left:20px;box-shadow:inset 2px 0 2px #0000004d,inset 3px 0 0 #fffaf06b}
 .come b{display:block;font-weight:600;font-size:17px}.come strong{display:block;font-weight:600;font-size:25px;margin:4px 0 2px}.come span{font-size:16px;line-height:1.5}
@@ -46,7 +46,12 @@ li .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:ba
 h3{font-weight:600;font-size:23px}h3 span{font-weight:400;font-size:17px}.clock{font-size:23px;font-weight:600;white-space:nowrap}
 li p{font-size:17px;line-height:1.7}li .where{margin-top:8px;font-weight:600}
 .join{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
-.join a{display:flex;align-items:center;justify-content:center;text-decoration:none;font:600 17px Marc,Myeong,serif;min-height:60px;border:0;border-radius:3px;color:#33352c;background:linear-gradient(#fff6e440,#fff6e41f),url(img/plate.webp) 30% 60%/520px auto;box-shadow:inset 0 1px 0 #fffaf0c7,inset 1px 0 0 #fffaf07a,inset 0 -2px 3px #00000047,0 3px 5px #0000006b,0 8px 16px #0000003d;text-shadow:0 1px 0 #ffffff80}
+.join a{position:relative;display:flex;align-items:center;justify-content:center;text-decoration:none;font:600 18px Marc,Myeong,serif;min-height:64px;border:0;border-radius:3px;color:#3d2507;background:linear-gradient(#ffe9b8d9,#eabf74d9),url(img/plate.webp) 30% 60%/520px auto;box-shadow:inset 0 1px 0 #fffaf0,inset 0 0 0 1px #fff0c8a6,inset 0 -2px 3px #7a50204d,0 2px 4px #5a3c1080;text-shadow:0 1px 0 #fff3d099}
+.join a:before{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:0 0 10px 2px #ffdc92,0 0 30px 8px #f5b545b3;opacity:.35;animation:lit 2.8s ease-in-out infinite;pointer-events:none}
+.join a:after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(105deg,#fff0 42%,#fffdf2e6 50%,#fff0 58%) 130% 0/260% 100% no-repeat;animation:pass 2.8s ease-in-out infinite;pointer-events:none}
+.join a+a:before,.join a+a:after{animation-delay:.45s}
+@keyframes lit{45%{opacity:1}}@keyframes pass{0%,25%{background-position:130% 0}70%,100%{background-position:-30% 0}}
+.stage.end .bar a:after{content:"";width:8px;height:8px;margin:-5px 0 0 10px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .join a:active{transform:translateY(1px)}.soon{text-align:center;margin-top:20px;font-size:17px;font-weight:600}
 .way{background:var(--green);padding:88px 28px calc(60px + env(safe-area-inset-bottom));text-align:center;position:relative}
 .way address{font-style:normal;font-size:18px;line-height:1.75;margin-top:16px;color:#e9e0cf}
@@ -60,7 +65,11 @@ footer{margin-top:72px;font-size:16px;color:#cfc4ae;line-height:1.8}footer a{dis
 @media(min-aspect-ratio:81/100){.over{height:66%;background:linear-gradient(#04130e00,#04130ea6 42%,#04130ef0 78%)}}@media(min-aspect-ratio:81/100) and (max-height:860px){.note.hello{top:3.6vh}.hello h2{font-size:29px;margin-top:3px;line-height:1.4}}
 @media(max-height:620px){.note.hello{top:4vh}.hello h2{font-size:22px;margin-top:4px;line-height:1.4}.note.on p.t{display:none}}
 @media(max-width:350px){.way nav,.join{grid-template-columns:1fr}.come strong{font-size:22px}}
-</style></head><body><main id="top">
+.sun{position:absolute;left:-30%;top:0;width:150%;height:100%;pointer-events:none;opacity:.75;filter:blur(7px);background:linear-gradient(90deg,#fff8eb00 6%,#fff8ebb0 7% 21%,#fff8eb00 22% 25%,#fff8ebb0 26% 40%,#fff8eb00 41% 62%,#fff8eb8c 63% 72%,#fff8eb00 73%);transform:translateX(-4%) skewX(-16deg);animation:sun 16s ease-in-out infinite alternate}@keyframes sun{to{transform:translateX(9%) skewX(-19deg)}}
+.pre{opacity:0}.cut{-webkit-mask:linear-gradient(100deg,#000 42%,#0000 58%) 100% 0/260% 100% no-repeat;mask:linear-gradient(100deg,#000 42%,#0000 58%) 100% 0/260% 100% no-repeat;animation:cut 1.25s var(--w) cubic-bezier(.4,0,.25,1) both}@keyframes cut{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.come,li{position:relative}.cut.come:after,li.cut:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 41%,#fffdf0 50%,#fff0 59%) 130% 0/260% 100% no-repeat;animation:pass2 1.35s var(--w) cubic-bezier(.4,0,.25,1) both;pointer-events:none}@keyframes pass2{from{background-position:112% 0}to{background-position:-14% 0}}
+.cut .clock,.cut strong{animation:glowin 1.5s calc(var(--w) + .55s) ease-out both}@keyframes glowin{0%{filter:brightness(1.75) saturate(.95) drop-shadow(0 0 7px #ffd48a)}35%{filter:brightness(1.6) saturate(.95) drop-shadow(0 0 10px #ffd48acc)}100%{filter:brightness(1) saturate(1) drop-shadow(0 1px 0 #ffffff80)}}
+@media(prefers-reduced-motion:reduce){.join a:before{animation:none;opacity:.8}.join a:after,.sun{animation:none}}</style></head><body><main id="top">
 <section class="film" aria-label="웨딩산 쇼케이스 초대장"><div class="stage"><canvas role="img" aria-label="콘크리트 상자의 금빛 로고에 불이 켜지고 틈으로 빛이 새어 나오면 뚜껑이 열리고 그린 벨벳 안감에 금박으로 웨딩산 쇼케이스 2027년 2월 20일이 나타납니다. 반지가 떠오르고, 한 줄기 빛이 그 속을 지나 하이안홀에 불을 밝히고, 넓은 홀과 사이드 버진로드를 지나 꽃 계단 앞에서 웨딩드레스가 됩니다. 연회장에 저녁이 내리면 테이블마다 촛불이 켜지고, 웨딩산 모형이 불 켜진 실제 건물로 이어집니다."></canvas>
 <div class="sr"><h1>웨딩산 쇼케이스</h1><p>2027. 02. 20. 토요일, 하이안홀</p></div><i class="glim" aria-hidden="true"></i><div class="shade"></div><div class="over"></div><p class="cg">실제 시공 시 조감도와 차이가 있을 수 있습니다.</p>
 <article class="note hello"><p class="at">웨딩산 쇼케이스</p><h2>웨딩산이 첫 문을 엽니다<br><span data-you>당신</span>을 초대합니다</h2></article>
@@ -74,7 +83,7 @@ footer{margin-top:72px;font-size:16px;color:#cfc4ae;line-height:1.8}footer a{dis
 <p class="sky">그날 밤, <span>웨딩산의 남쪽 하늘</span></p>
 <button type="button" class="snd" aria-pressed="true" aria-label="소리 끄기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="on" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><b>소리 켜기</b></button><div class="bar"><a href="#program">일정 보기</a></div><i class="thread" aria-hidden="true"></i>
 </div></section>
-<section class="stone" id="program" aria-labelledby="pt"><div class="in"><p class="date"><time datetime="2027-02-20">2027. 02. 20. 토요일</time></p><h2 class="big" id="pt">쇼케이스 타임테이블</h2><p class="cap">1부·2부 각 80팀을 모십니다.</p>
+<section class="stone" id="program" aria-labelledby="pt"><i class="sun" aria-hidden="true"></i><div class="in"><p class="date"><time datetime="2027-02-20">2027. 02. 20. 토요일</time></p><h2 class="big" id="pt">쇼케이스 타임테이블</h2><p class="cap">1부·2부 각 80팀을 모십니다.</p>
 <div class="come"><div><b>1부</b><strong>12시 도착</strong><span>하이안홀, 이어서 식사</span></div><div><b>2부</b><strong>13시 도착</strong><span>식사, 이어서 하이안홀</span></div></div>
 <ol><li><div class="row"><h3>1부 <span>A타임</span></h3><p class="clock">12:00–13:00</p></div><p class="where">하이안홀</p><p>모의예식 · 드레스쇼 · 이벤트 경품 추첨</p></li>
 <li><div class="row"><h3>공통 식사</h3><p class="clock">13:00–15:00</p></div><p class="where">1·2층 연회장</p><p>식사 · 호텔식 연회장 파티</p><p>1부·2부 참가팀 모두 함께합니다.</p></li>

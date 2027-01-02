@@ -1,7 +1,7 @@
 /* 웨딩산 콘크리트 보석함 초대장
    스크롤 위치가 곧 장면입니다. 칸마다 담긴 물건이 스스로 장면을 완성하고, 되돌리면 그대로 되감깁니다. */
 (()=>{'use strict';
-const B=window.SAN_BASE||'',film=document.querySelector('.film'),stage=film.querySelector('.stage'),c=stage.querySelector('canvas'),g=c.getContext('2d',{alpha:false}),notes=[...stage.querySelectorAll('.note')],shade=stage.querySelector('.shade');
+let g;const B=window.SAN_BASE||'',film=document.querySelector('.film'),stage=film.querySelector('.stage'),c=stage.querySelector('canvas'),notes=[...stage.querySelectorAll('.note')],shade=stage.querySelector('.shade');g=c.getContext('2d',{alpha:false});
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t,seg=(q,a,b)=>clamp((q-a)/(b-a));
 const AR=760/1296,WORLD=3.564,UP=4.95,LEN=/*L*/18.14,CAN=typeof createImageBitmap==='function';
 /* the four compartments: centre x, y, width, height on the tray, in the units of the 3D scene */
@@ -72,7 +72,7 @@ function view(q){
    behind something that passes close to us, so two places are never seen through each other */
 const PATH={hA:[1866,1760],hB:[2560,680],st:[2050,1870],bq:[1250,2150]},SW=3840,SH=1604,FOOT=[[1889.2013, 1078.6395, 0.9939], [1887.9551, 1092.0127, 0.994], [1886.4889, 1105.6832, 0.9952], [1885.0555, 1118.932, 0.9959], [1883.2939, 1132.3485, 0.9959], [1882.0791, 1143.3908, 0.9962], [1880.3018, 1156.3773, 0.9962], [1878.783, 1169.1793, 0.9974], [1877.1023, 1181.7304, 0.9971], [1875.9293, 1192.3271, 0.9977], [1874.2198, 1204.4879, 0.9976], [1872.7908, 1216.5306, 0.9985], [1871.4198, 1228.2991, 0.9992], [1870.0, 1240.0, 1.0]],GOWN={x:1870.0,y:1240.0,k:0.45355,fx:400.0,fy:1063.0,w:800,h:1120};
 const WALK=[['hA',T.dive[0]+.1,T.side[0]],['hB',T.side[0]-.3,T.side[0]+1.30],['st',T.gown[0]-.25,T.gown[0]+.40],['bq',T.feast[0]-.25,T.candle[0]]];
-const PASS=[['leaf',T.side[0],1],['column',T.gown[0],1],['veil',T.feast[0],-1]],HALF=.24;
+const PASS=[['a',T.side[0],1],['b',T.gown[0],-1],['c',T.feast[0],1]],PRE=.24,POST=.36,MX=document.createElement('canvas'),mg=MX.getContext('2d'),SN=document.createElement('canvas'),sn=SN.getContext('2d');let snap='';
 let seen=0;
 const OFF=document.createElement('canvas'),og=OFF.getContext('2d');
 const STEPK=curve([[1790,300,.8],[1900,470,.9],[1770,640,1],[1990,800,1.05],[2120,1010,1.1],[2060,1190,1.1],[2040,1275,1.1]]);
@@ -126,13 +126,19 @@ function real(q,v){
  g.save();if(!full){g.beginPath();i?g.roundRect?g.roundRect(l,t,r-l,b-t,rad):g.rect(l,t,r-l,b-t):g.arc((l+r)/2,(t+b)/2,rad,0,7);g.clip()}
  const L=Math.max(0,l),RR=Math.min(c.width,r),TT=Math.max(0,t),BB=Math.min(c.height,b),bw=RR-L,big=clamp((BB-TT)/c.height*2.5-1.5),bh=(BB-TT)*(mode==='m'?1-.2*big:1);if(bw<=0||bh<=0){g.restore();return}
  if(isNight)night(q,v,L,TT,bw,bh,a);else{
-  const at=PASS.find(([,m])=>Math.abs(q-m)<HALF),n=WALK.findIndex((w,j)=>j===WALK.length-1||q<PASS[j][1]);
-  if(!at)clip(WALK[n][0],q,L,TT,bw,bh,a);
-  else{const j=PASS.indexOf(at),e=(q-at[1]+HALF)/(2*HALF),im=still[at[0]],h=bh*1.12,w=Math.max(bw*(at[0]!=='column'?1.6:.62),h*(at[0]!=='column'?1.0:.40)),run=bw+w,cx=at[2]>0?L-w/2+run*e:L+bw+w/2-run*e;
-   /* the seam between the two places is always behind the middle of what is passing */
-   const old=[at[2]>0?cx:L,at[2]>0?L+bw:cx],neu=[at[2]>0?L:cx,at[2]>0?cx:L+bw];
-   for(const[k,[x0,x1]]of[[WALK[j][0],old],[WALK[j+1][0],neu]])if(x1>x0){g.save();g.beginPath();g.rect(x0,TT,x1-x0,bh);g.clip();clip(k,q,L,TT,bw,bh,a);g.restore()}
-   if(im){g.globalAlpha=a;g.drawImage(im,cx-w/2,TT-bh*.06,w,h);g.globalAlpha=1}}}
+  const at=PASS.find(([,m])=>q>m-PRE&&q<m+POST),n=WALK.findIndex((w,j)=>j===WALK.length-1||q<PASS[j][1]);
+  if(!at||dir<0)snap='';if(!at)clip(WALK[n][0],q,L,TT,bw,bh,a);
+  else{const j=PASS.indexOf(at),e=ease((q-at[1]+PRE)/(PRE+POST)),mx=L+bw/2,my=TT+bh/2,zoom=(f,k)=>{g.save();g.beginPath();g.rect(L,TT,bw,bh);g.clip();g.translate(mx,my);g.scale(f,f);g.translate(-mx,-my);clip(k,q,L,TT,bw,bh,a);g.restore()};
+   zoom(1+.09*(1-e),WALK[j+1][0]);
+   if(e<1){const w=Math.round(c.width*.72),h=Math.round(c.height*.72);if(MX.width!==w||MX.height!==h){MX.width=w;MX.height=h}
+    const was=g;g=mg;mg.setTransform(1,0,0,1,0,0);mg.globalCompositeOperation='source-over';mg.globalAlpha=1;mg.clearRect(0,0,w,h);mg.setTransform(w/c.width,0,0,h/c.height,0,0);const f=1+.10*e;
+    /* the camera has come to rest in the place we leave, so one picture of it is enough and only that picture moves */
+    if(dir>0){const key=j+'/'+w+'/'+h+'/'+mode+hd;if(snap!==key){snap=key;SN.width=w;SN.height=h;g=sn;sn.setTransform(w/c.width,0,0,h/c.height,0,0);clip(WALK[j][0],at[1]-PRE,L,TT,bw,bh,a);g=mg}mg.globalAlpha=1;mg.drawImage(SN,mx-mx*f,my-my*f,c.width*f,c.height*f)}else zoom(f,WALK[j][0]);
+    /* the edge: a wide soft slope, leaning a little, that crosses the picture */
+    const nx=at[2]*Math.cos(.30),ny=Math.sin(.30),R=(bw*Math.abs(nx)+bh*ny)/2,F=Math.max(bw*.42,R*.55),m=lerp(-R-F,R+F,e),G=mg.createLinearGradient(mx+nx*(m-F),my+ny*(m-F),mx+nx*(m+F),my+ny*(m+F));
+    G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(.25,'rgba(0,0,0,.10)');G.addColorStop(.5,'rgba(0,0,0,.5)');G.addColorStop(.75,'rgba(0,0,0,.90)');G.addColorStop(1,'#000');mg.globalCompositeOperation='destination-in';mg.globalAlpha=1;mg.fillStyle=G;mg.fillRect(L,TT,bw,bh);g=was;
+    g.globalAlpha=1;g.drawImage(MX,0,0,c.width,c.height);
+    const S=F*1.15,b=g.createLinearGradient(mx+nx*(m-S),my+ny*(m-S),mx+nx*(m+S),my+ny*(m+S)),k=Math.sin(Math.PI*e);b.addColorStop(0,'rgba(255,236,196,0)');b.addColorStop(.3,'rgba(255,236,196,.14)');b.addColorStop(.5,'rgba(255,242,214,.62)');b.addColorStop(.7,'rgba(255,236,196,.14)');b.addColorStop(1,'rgba(255,236,196,0)');g.save();g.beginPath();g.rect(L,TT,bw,bh);g.clip();g.globalCompositeOperation='screen';g.globalAlpha=a*k;g.fillStyle=b;g.fillRect(L,TT,bw,bh);g.restore();g.globalAlpha=1}}}
  if(mode==='m'){const f=lerp(1,.74,big),e=g.createLinearGradient(0,TT+bh*f,0,TT+bh+1);e.addColorStop(0,'rgba(5,20,15,0)');e.addColorStop(1,'rgb(5,20,15)');g.globalAlpha=a*(isNight?clamp(big*2):1);g.fillStyle=e;g.fillRect(L,TT+bh*f,bw,BB-TT-bh*f+1)}
  if(!full&&!i){g.globalAlpha=a;const x=(l+r)/2,y=(t+b)/2,e=g.createRadialGradient(x,y,rad*.80,x,y,rad);e.addColorStop(0,'rgba(6,18,13,0)');e.addColorStop(1,'rgba(6,18,13,.62)');g.fillStyle=e;g.fillRect(l,t,r-l,b-t)}
  g.restore();g.globalAlpha=1;seen=Math.max(seen,a*clamp((bw*(BB-TT)/(c.width*c.height)-.55)/.4))}
@@ -230,10 +236,23 @@ let before=0,settled=false,drift=0,state='idle',p=0,vel=0,dir=1,aim=0,stay=0,lat
 const nextStop=x=>{const i=STOP.findIndex(s=>s>x+.012);return i<0?STOP.length-1:i};
 function ahead(skip){if(state==='end')return;if(state==='idle'||dir<0||stay>0||state==='wait'){dir=1;aim=nextStop(p);stay=0;late=skip?4500:0;fast=1}else if(skip){aim=nextStop(p);fast=2.4}state='play';if(calm){p=q=STOP[aim];arrive()}ask()}
 function behind(){if(p<=.01)return;peeked=true;dir=-1;fast=1.7;stay=0;state='play';let i=STOP.length-1;while(i>=0&&STOP[i]>p-.08)i--;aim=i;if(calm){p=q=i<0?0:STOP[i];arrive()}ask()}
+/* the film is over: the whole page lifts as if the slab with the timetable pushed from below, twice, rests with its edge in sight, and again - until someone scrolls */
+const heave=(()=>{const el=document.getElementById('top');let a=null,t=0;
+ const rest=()=>film.offsetHeight-innerHeight+34,at=()=>-new DOMMatrixReadOnly(getComputedStyle(el).transform).m42,Y=y=>({transform:`translate3d(0,${-y}px,0)`});
+ function go(){t=0;if(state!=='end'||scrollY>2)return;const d=film.offsetHeight-innerHeight,R=rest(),U=d+Math.min(128,innerHeight*.17),V=d+34+Math.min(44,innerHeight*.06),from=at(),up='cubic-bezier(.22,.9,.3,1)',dn='cubic-bezier(.55,0,.85,.5)';
+  if(calm){a=el.animate([Y(R),Y(R)],{duration:1,fill:'forwards'});return}
+  const k=[{...Y(from),offset:0,easing:up},{...Y(U),offset:.18,easing:dn},{...Y(R),offset:.33,easing:up},{...Y(V),offset:.43,easing:dn},{...Y(R),offset:.52,easing:up},{...Y(R+9),offset:.57,easing:dn},{...Y(R),offset:.62},{...Y(R),offset:1}],old=a;
+  a=el.animate(k,{duration:2900,fill:'forwards'});old?.cancel();a.onfinish=go}
+ function off(){clearTimeout(t);t=0;if(!a)return;const y=at();a.onfinish=null;const b=el.animate([Y(y),Y(0)],{duration:calm?1:420,easing:'cubic-bezier(.3,0,.2,1)'});a.cancel();a=null;return b}
+ const soon=ms=>{if(a||t)return;t=setTimeout(go,ms)};
+ /* a finger on the page holds it still, so that nothing slips away from under it */
+ addEventListener('touchstart',()=>a?.pause(),{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{if(a&&scrollY<3)a.play()},{passive:true});
+ addEventListener('scroll',()=>{if(scrollY>2)off();else if(state==='end')soon(1500)},{passive:true});
+ return{soon,off}})();
 function arrive(){vel=0;fast=1;late=0;p=aim<0?0:STOP[aim];if(aim<0){state='idle';since=0;dir=1;return}
- if(aim===STOP.length-1){state='end';stage.classList.add('end');if(!peeked){peeked=true;setTimeout(()=>{if(state==='end'&&scrollY<3)scrollTo({top:film.offsetHeight-innerHeight+66,behavior:calm?'instant':'smooth'})},1300)}return}
+ if(aim===STOP.length-1){state='end';stage.classList.add('end');heave.soon(900);return}
  stay=(STAY[aim]+(dir<0?1.6:0))*1000;if(dir<0)dir=1;aim++;if(calm)state='wait'}
-function play(dt){if(state!=='end')stage.classList.remove('end');if(held||scrollY>innerHeight*.5)return;
+function play(dt){if(state!=='end'){stage.classList.remove('end');heave.off()}if(held||scrollY>innerHeight*.5)return;
  if(state==='idle'){/* a little light is already behind the lid: it comes and goes, like breathing */
   p=0;if(!still.shut||!still['g-seam']||!still['g-logo']||!still['g-text'])return;stage.classList.add('on');since+=dt;breath=calm?.6:.5-.5*Math.cos(since*Math.PI*2/3600);if(since>450&&!calm&&document.visibilityState==='visible')ahead();return}
  if(state!=='play')return;
@@ -259,8 +278,8 @@ addEventListener('scroll',()=>{if(!id)ask()},{passive:true});addEventListener('r
  stage.addEventListener('pointermove',e=>{if(held&&e.pointerType!=='touch')move(e.clientY)});stage.addEventListener('pointerup',e=>{if(held&&e.pointerType!=='touch')up(e.clientY)});
  let quiet=0;stage.addEventListener('wheel',e=>{if(scrollY>3||e.ctrlKey||state==='end'&&e.deltaY>0)return;e.preventDefault();const n=performance.now(),fresh_=n-quiet>260;quiet=n;if(!fresh_||Math.abs(e.deltaY)<3)return;e.deltaY>0?ahead(state!=='idle'):behind()},{passive:false});
  addEventListener('keydown',e=>{if(scrollY>3||e.target.closest?.('a,button')&&e.key!=='ArrowDown'&&e.key!=='ArrowUp'||e.metaKey||e.ctrlKey||e.altKey)return;if([' ','ArrowDown','ArrowRight','PageDown','Enter'].includes(e.key)){if(state==='end')return;e.preventDefault();ahead(state!=='idle')}else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();behind()}})}
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const h=a.getAttribute('href');if(h==='#top'){p=q=0;state='idle';since=0;peeked=false;aim=0;dir=1;stay=0;vel=0;scrollTo({top:0,behavior:'instant'});ask();return}document.querySelector(h).scrollIntoView({behavior:calm?'instant':'smooth'})}));
-if(scrollY>innerHeight*.4){p=q=T.end;state='end';peeked=true}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const h=a.getAttribute('href');if(h==='#top'){setTimeout(()=>window.SanHide?.(),60);p=q=0;state='idle';since=0;peeked=false;aim=0;dir=1;stay=0;vel=0;scrollTo({top:0,behavior:'instant'});ask();return}scrollTo({top:document.querySelector(h).offsetTop,behavior:calm?'instant':'smooth'})}));
+if(scrollY>innerHeight*.4){p=q=T.end;state='end';peeked=true;stage.classList.add('end')}
 /* ---- sound. nothing is heard before the first touch; the music box plays while the lid is open */
 const snd=(()=>{const A=window.AudioContext||window.webkitAudioContext,btn=stage.querySelector('.snd'),CUT=/*O*/{"light":[0.0,4.8],"open":[4.92,3.1],"ring":[8.14,5.2],"pass":[13.46,1.1],"gown":[14.68,4.4],"candle":[19.2,2.4],"close":[21.72,3.1],"end":[24.94,8.2]},AT=[[T.untie[0]+.03,'light'],[T.open[0]+.02,'open'],[T.duo[0]+.42,'ring'],[T.side[0]-.22,'pass'],[T.gown[0]-.22,'pass'],[Z.gw[0]-.04,'gown'],[T.feast[0]-.22,'pass'],[T.candle[0]+.10,'candle'],[T.close[1]-.16,'close'],[T.tie[0]+.02,'light'],[T.bye[0]-.10,'end']];
  let x=null,out,bed,fx,M=null,S=null,src=null,on=true,was=0,asked=false;if(!A){btn.remove();return{tick(){},wake(){},load(){},cold:()=>false}}
@@ -284,7 +303,12 @@ window.SanGo=x=>{state='hold';p=q=x;vel=0;ask()};window.SanState=()=>({state,p,q
 {let n='';try{n=new URLSearchParams(location.search).get('to')||new URLSearchParams(location.hash.slice(1)).get('to')||''}catch(e){}n=n.replace(/[\u0000-\u001f<>]/g,'').trim().replace(/\s*님$/,'').slice(0,14);if(n){guest=n;document.querySelectorAll('[data-you]').forEach(e=>e.textContent=n+' 님');try{const f=new FontFace('Guest',`url(${B}font/guest.woff2)`);f.load().then(x=>{document.fonts.add(x);ask()},()=>{})}catch(e){}}
 const now=new Date(Date.now()+324e5),d=Math.round((Date.UTC(2027,1,20)-Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()))/864e5),e=document.querySelector('.dday');e.textContent=d>0?`오늘부터 ${d}일 뒤`:d===0?'바로 오늘입니다':'';document.fonts?.load?.('20px Myeong','소중한당신께님').then(ask,()=>{})}
 ready=true;size();img('shut','img/shut.webp');for(const k of['g-seam','g-logo','g-text'])img(k,'img/'+k+'.webp');
-const more=()=>{begun=true;list();while(line<LINES_){line++;pull()}const L=[['open'],['above'],['ring'],['empty'],...STILLK.map(k=>[k,1]),...['leaf','column','stand','gown0','gown','veil','link','dress','table','model','night','g-end'].map(k=>[k])];(function one(){const x=L.shift();if(!x)return;x[1]?img(x[0],'img/'+x[0]+'-'+mode+'.webp',mode):img(x[0],'img/'+x[0]+'.webp');setTimeout(one,q<T.open[0]?170:30)})()};
+const more=()=>{begun=true;list();while(line<LINES_){line++;pull()}const L=[['open'],['above'],['ring'],['empty'],...STILLK.map(k=>[k,1]),...['stand','gown0','gown','link','dress','table','model','night','g-end'].map(k=>[k])];(function one(){const x=L.shift();if(!x)return;x[1]?img(x[0],'img/'+x[0]+'-'+mode+'.webp',mode):img(x[0],'img/'+x[0]+'.webp');setTimeout(one,q<T.open[0]?170:30)})()};
 setTimeout(()=>snd.load(),3500);/* the box comes first in any case; which set of the hall follows is known a moment later */
 canHD().then(ok=>{if(ok&&!/[?&]sd/.test(location.search)){hd=true;for(const k in REELS_HD)make(k,REELS_HD[k],true)}known=true;if(begun){list();while(line<LINES_){line++;pull()}}});document.readyState==='complete'?more():addEventListener('load',more,{once:true});ask();
 window.SanT=T})();
+
+;(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;const all=[...document.querySelectorAll('#pt,.stone .cap,.come,.stone li,.join,.soon')];let free=0;
+ const io=new IntersectionObserver(E=>{E.sort((a,b)=>a.target.offsetTop-b.target.offsetTop);for(const e of E){const el=e.target;if(!el.classList.contains('pre')||!e.isIntersecting&&e.boundingClientRect.top>0)continue;if(!e.isIntersecting){el.classList.remove('pre');continue}
+  const n=performance.now(),w=Math.max(0,free-n);free=Math.max(n,free)+(el.matches('.come,li,.join')?230:110);el.style.setProperty('--w',w+'ms');el.classList.add('cut');el.classList.remove('pre');setTimeout(()=>{el.classList.remove('cut')},w+2100)}},{rootMargin:'0px 0px -12% 0px',threshold:.12});
+ const hide=()=>{free=0;for(const el of all)if(el.getBoundingClientRect().top>innerHeight){el.classList.remove('cut');el.classList.add('pre');io.unobserve(el);io.observe(el)}};hide();window.SanHide=hide})();
