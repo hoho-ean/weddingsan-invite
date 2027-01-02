@@ -308,7 +308,7 @@ setTimeout(()=>snd.load(),3500);/* the box comes first in any case; which set of
 canHD().then(ok=>{if(ok&&!/[?&]sd/.test(location.search)){hd=true;for(const k in REELS_HD)make(k,REELS_HD[k],true)}known=true;if(begun){list();while(line<LINES_){line++;pull()}}});document.readyState==='complete'?more():addEventListener('load',more,{once:true});ask();
 window.SanT=T})();
 
-;(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;const all=[...document.querySelectorAll('#pt,.stone .cap,.come,.stone li,.join,.soon')];let free=0;
+;(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;const all=[...document.querySelectorAll('#pt,.stone .cap,.come,.stone li,.join')];let free=0;
  const io=new IntersectionObserver(E=>{E.sort((a,b)=>a.target.offsetTop-b.target.offsetTop);for(const e of E){const el=e.target;if(!el.classList.contains('pre')||!e.isIntersecting&&e.boundingClientRect.top>0)continue;if(!e.isIntersecting){el.classList.remove('pre');continue}
   const n=performance.now(),w=Math.max(0,free-n);free=Math.max(n,free)+(el.matches('.come,li,.join')?230:110);el.style.setProperty('--w',w+'ms');el.classList.add('cut');el.classList.remove('pre');setTimeout(()=>{el.classList.remove('cut')},w+2100)}},{rootMargin:'0px 0px -12% 0px',threshold:.12});
  const hide=()=>{free=0;for(const el of all)if(el.getBoundingClientRect().top>innerHeight){el.classList.remove('cut');el.classList.add('pre');io.unobserve(el);io.observe(el)}};hide();window.SanHide=hide})();
