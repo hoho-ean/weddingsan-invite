@@ -221,8 +221,8 @@ function paint_(q){const v=view(q);seen=0;
 /* words come in once each scene has something to say, and leave before the next begins */
 const SAY=[[-1,T.open[0]-.14],[T.hall[0]+.08,T.side[0]+.16],[T.side[0]+.46,T.gown[0]-.22],[T.gown[0]+1.75,T.feast[0]-.26],[T.feast[0]+.15,T.out[0]+.06],[T.table[0]+.52,T.table[1]+.05],[T.go3[0]+.2,T.back[0]],[T.tie[0]+.25,99]];
 const over=stage.querySelector('.over'),cg=stage.querySelector('.cg'),sky=stage.querySelector('.sky'),bar=stage.querySelector('.bar');
-const thread=stage.querySelector('.thread');
-function words(q){thread.style.transform=`scaleX(${clamp(q/T.end).toFixed(4)})`;let top=0;notes.forEach((n,i)=>{const[a,b]=SAY[i],o=ease((q-a)/.22)*(1-ease((q-b)/.18));top=Math.max(top,o);n.style.opacity=o.toFixed(3);n.style.visibility=o>.01?'visible':'hidden';if(i<7)n.style.transform=`translateY(${((1-ease((q-a)/.3))*7).toFixed(1)}px)`});
+const thread=stage.querySelector('.thread i');
+function words(q){thread.style.transform=`translate3d(${((gone(q)-1)*100).toFixed(2)}%,0,0)`;let top=0;notes.forEach((n,i)=>{const[a,b]=SAY[i],o=ease((q-a)/.22)*(1-ease((q-b)/.18));top=Math.max(top,o);n.style.opacity=o.toFixed(3);n.style.visibility=o>.01?'visible':'hidden';if(i<7)n.style.transform=`translateY(${((1-ease((q-a)/.3))*7).toFixed(1)}px)`});
  const o=Math.max(...[1,2,3,4,5,6].map(i=>+notes[i].style.opacity)),bed=Math.max(ease(seg(q,T.out[0]+.2,T.out[1]))*(1-ease(seg(q,T.in3[0]+.05,T.in3[1]))));
  shade.style.opacity=(bed*(1-seen)).toFixed(3);over.style.opacity=(o*(.8+.2*seen)).toFixed(3);cg.style.opacity=(seen*.9).toFixed(3);sky.style.opacity=(ease(seg(q,T.in3[1]+.05,T.in3[1]+.35))*(1-ease(seg(q,T.real3[0]+.46,T.real3[0]+.62)))).toFixed(3);bar.style.opacity=(1-.0*q).toFixed(2)}
 const place6=()=>{const v=whole(true),m=H*v.z/1296;notes[7].style.top=(v.y-H*v.z/2+236*m).toFixed(1)+'px';notes[7].style.fontSize=(m*1296/844*16).toFixed(2)+'px'};
@@ -252,6 +252,11 @@ const heave=(()=>{const el=document.getElementById('top');let a=null,t=0;
 function arrive(){vel=0;fast=1;late=0;p=aim<0?0:STOP[aim];if(aim<0){state='idle';since=0;dir=1;return}
  if(aim===STOP.length-1){state='end';stage.classList.add('end');heave.soon(900);return}
  stay=(STAY[aim]+(dir<0?1.6:0))*1000;if(dir<0)dir=1;aim++;if(calm)state='wait'}
+/* how much of the film's real running time has passed, rests included: the gold line never stands still while the film runs */
+let clockT=null,goneAt=0;
+function gone(q){if(!clockT){clockT=[0];for(let i=0;i<800;i++){const x=(i+.5)/800*T.end;let w=.4;for(const[a,b]of PACE)if(x>=a)w=b*1.32;const s=STOP.find(s=>s>x)??T.end;clockT.push(clockT[i]+T.end/800/Math.min(w,(s-x)*2.6+.035))}}
+ const all=clockT[800]+STAY.reduce((a,b)=>a+b,0),x=clamp(q/T.end)*800,i=Math.min(799,x|0);let t=clockT[i]+(clockT[i+1]-clockT[i])*(x-i);for(let k=0;k<Math.min(aim,STOP.length-1);k++)t+=k===aim-1?Math.max(0,STAY[k]-Math.max(0,stay)/1000):STAY[k];
+ const v=state==='end'?1:clamp(t/all);goneAt+=(v-goneAt)*(Math.abs(v-goneAt)>.2?1:.2);return goneAt}
 function play(dt){if(state!=='end'){stage.classList.remove('end');heave.off()}if(held||scrollY>innerHeight*.5)return;
  if(state==='idle'){/* a little light is already behind the lid: it comes and goes, like breathing */
   p=0;if(!still.shut||!still['g-seam']||!still['g-logo']||!still['g-text'])return;stage.classList.add('on');since+=dt;breath=calm?.6:.5-.5*Math.cos(since*Math.PI*2/3600);if(since>450&&!calm&&document.visibilityState==='visible')ahead();return}
